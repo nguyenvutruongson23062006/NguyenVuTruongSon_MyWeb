@@ -1,0 +1,12 @@
+# File tạm và nhật ký
+*.tmp
+*.log
+
+# Cấu hình riêng của máy
+.env
+
+# File của trình soạn thảo và hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
