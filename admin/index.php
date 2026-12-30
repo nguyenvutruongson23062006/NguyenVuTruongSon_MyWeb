@@ -41,9 +41,6 @@ if ($page === 'category') {
         case 'index':
         case 'create':
         case 'store':
-        case 'edit':
-        case 'update':
-        case 'delete':
             $controller->$action();
             break;
         default:

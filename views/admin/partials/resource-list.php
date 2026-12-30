@@ -8,7 +8,7 @@ $messages = [
 ];
 $messageKey = $_GET['mess'] ?? '';
 $message = is_string($messageKey) && isset($messages[$messageKey]) ? $messages[$messageKey] : null;
-$categoryActions = false;
+$categoryActions = $resourcePage === 'category';
 ?>
 <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
@@ -18,7 +18,11 @@ $categoryActions = false;
             <p><?= count($items) ?> <?= htmlspecialchars($resourceLabel === 'Quản lý danh mục' ? 'danh mục' : 'mục', ENT_QUOTES, 'UTF-8') ?> trong hệ thống</p>
         <?php endif; ?>
     </div>
-
+    <?php if ($categoryActions): ?>
+        <a class="btn btn-primary d-inline-flex align-items-center gap-1" href="index.php?page=category&action=create">
+            <span aria-hidden="true">+</span> Thêm danh mục
+        </a>
+    <?php endif; ?>
 </div>
 
 <?php if (!empty($error)): ?>
