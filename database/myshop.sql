@@ -143,9 +143,9 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(1,'Quản trị viên','admin','admin@example.com','CHUA_THIET_LAP',NULL,NULL,NULL,'admin',0,'2026-12-30 12:44:08','2026-12-30 12:44:08'),
-(2,'Nhân viên cửa hàng','staff','staff@example.com','CHUA_THIET_LAP',NULL,NULL,NULL,'staff',0,'2026-12-30 12:44:08','2026-12-30 12:44:08'),
-(3,'Khách hàng mẫu','customer','customer@example.com','CHUA_THIET_LAP',NULL,NULL,NULL,'customer',0,'2026-12-30 12:44:08','2026-12-30 12:44:08');
+(1,'Quản trị viên','admin','admin@example.com','$2y$10$8D0fRzfJYHsL9p4.3vcJ4edYDxwpnEahTQl.nT3./SxoaFCFogR9q',NULL,NULL,NULL,'admin',1,'2026-12-30 12:44:08','2026-12-30 12:44:08'),
+(2,'Nhân viên cửa hàng','staff','staff@example.com','$2y$10$8D0fRzfJYHsL9p4.3vcJ4edYDxwpnEahTQl.nT3./SxoaFCFogR9q',NULL,NULL,NULL,'staff',1,'2026-12-30 12:44:08','2026-12-30 12:44:08'),
+(3,'Khách hàng mẫu','customer','customer@example.com','$2y$10$8D0fRzfJYHsL9p4.3vcJ4edYDxwpnEahTQl.nT3./SxoaFCFogR9q',NULL,NULL,NULL,'customer',1,'2026-12-30 12:44:08','2026-12-30 12:44:08');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
