@@ -19,6 +19,18 @@ switch ($page) {
         require_once PROJECT_ROOT . '/controllers/admin/CategoryController.php';
         $controller = new CategoryController();
         break;
+    case 'brand':
+        require_once PROJECT_ROOT . '/controllers/admin/BrandController.php';
+        $controller = new BrandController();
+        break;
+    case 'product':
+        require_once PROJECT_ROOT . '/controllers/admin/ProductController.php';
+        $controller = new ProductController();
+        break;
+    case 'user':
+        require_once PROJECT_ROOT . '/controllers/admin/UserController.php';
+        $controller = new UserController();
+        break;
     default:
         http_response_code(404);
         exit('Trang không tồn tại.');
