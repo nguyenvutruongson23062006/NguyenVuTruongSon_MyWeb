@@ -36,8 +36,23 @@ switch ($page) {
         exit('Trang không tồn tại.');
 }
 
-if ($action !== 'index') {
+if ($page === 'category') {
+    switch ($action) {
+        case 'index':
+        case 'create':
+        case 'store':
+        case 'edit':
+        case 'update':
+        case 'delete':
+            $controller->$action();
+            break;
+        default:
+            http_response_code(404);
+            exit('Chức năng không tồn tại.');
+    }
+} elseif ($action === 'index') {
+    $controller->index();
+} else {
     http_response_code(404);
     exit('Chức năng không tồn tại.');
 }
-$controller->index();
