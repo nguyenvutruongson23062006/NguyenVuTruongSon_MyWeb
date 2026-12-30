@@ -32,3 +32,7 @@ Nguyễn Vũ Trường Sơn
 - XAMPP
 
 Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung theo các bước tiếp theo của Lab 6.
+
+## Nội dung tìm hiểu
+
+- [B2 — Mô hình MVC](docs/B2-MVC.md)
