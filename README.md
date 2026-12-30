@@ -41,3 +41,5 @@ Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung 
 ## Cơ sở dữ liệu
 
 - [C1 — Thiết kế cơ sở dữ liệu](docs/C1-Thiet-ke-CSDL.md)
+
+- [C2 — Tạo cơ sở dữ liệu myshop](database/myshop.sql) dùng bộ ký tự utf8mb4 và collation utf8mb4_unicode_ci.
