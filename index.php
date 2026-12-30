@@ -33,6 +33,7 @@ $shopName = 'MyShop Laptop';
         <h1><?= htmlspecialchars($shopName, ENT_QUOTES, 'UTF-8') ?></h1>
         <p>Website bán laptop và phụ kiện.</p>
         <p>Nguyễn Vũ Trường Sơn · Lập trình Web 1</p>
+        <p><a href="admin/">Vào trang quản trị</a></p>
     </main>
 </body>
 </html>
