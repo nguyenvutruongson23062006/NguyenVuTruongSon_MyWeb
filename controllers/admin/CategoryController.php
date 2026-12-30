@@ -91,6 +91,23 @@ class CategoryController extends BaseAdminController
         $this->form('edit', $category, $old, $error ?: 'Không thể cập nhật danh mục.');
     }
 
+    public function delete(): void
+    {
+        if (!$this->postOnly()) {
+            return;
+        }
+        $id = $this->positiveId($_POST['id'] ?? null);
+        if ($id === null) {
+            $this->redirect('not_found');
+        }
+        try {
+            $deleted = (new CategoryDAO())->delete($id);
+            $this->redirect($deleted ? 'deleted' : 'not_found');
+        } catch (PDOException $exception) {
+            $this->redirect('delete_failed');
+        }
+    }
+
     private function form(string $mode, ?Category $category = null, array $old = [], string $error = ''): void
     {
         $this->render('category/' . $mode, [

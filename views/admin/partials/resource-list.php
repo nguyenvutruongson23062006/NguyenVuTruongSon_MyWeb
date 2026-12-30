@@ -70,6 +70,11 @@ $categoryActions = $resourcePage === 'category';
                             <td class="text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-primary"
                                    href="index.php?page=category&action=edit&id=<?= (int) $item->id ?>">Sửa</a>
+                                <form class="d-inline" method="post" action="index.php?page=category&action=delete"
+                                      onsubmit="return confirm('Bạn có muốn xóa danh mục này?')">
+                                    <input type="hidden" name="id" value="<?= (int) $item->id ?>">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
+                                </form>
                             </td>
                         <?php endif; ?>
                     </tr>

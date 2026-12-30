@@ -43,6 +43,7 @@ if ($page === 'category') {
         case 'store':
         case 'edit':
         case 'update':
+        case 'delete':
             $controller->$action();
             break;
         default:
