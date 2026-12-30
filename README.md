@@ -11,6 +11,19 @@ Nguyễn Vũ Trường Sơn
 1. Đặt thư mục `NguyenVuTruongSon_MyWeb` trong `C:\xampp\htdocs`.
 2. Mở XAMPP và khởi động Apache.
 3. Truy cập http://localhost/NguyenVuTruongSon_MyWeb/.
+4. Mở http://localhost/NguyenVuTruongSon_MyWeb/admin/ để xem trang quản trị ban đầu.
+
+## Cấu trúc thư mục
+
+- `admin/` — điểm vào khu vực quản trị.
+- `config/` — cấu hình kết nối và ứng dụng.
+- `controllers/admin/`, `controllers/client/` — điều phối yêu cầu.
+- `models/` — các lớp dữ liệu.
+- `dao/` — truy cập cơ sở dữ liệu.
+- `views/admin/`, `views/client/` — giao diện.
+- `assets/css/`, `assets/js/`, `assets/images/` — tài nguyên giao diện.
+- `uploads/` — thư mục dành cho tệp tải lên.
+- `database/` — file SQL khởi tạo cơ sở dữ liệu.
 
 ## Công nghệ
 
@@ -18,4 +31,4 @@ Nguyễn Vũ Trường Sơn
 - HTML và CSS
 - XAMPP
 
-Hiện trang `index.php` hiển thị tên website. Các phần quản trị và cơ sở dữ liệu sẽ được bổ sung theo các bước tiếp theo của Lab 6.
+Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung theo các bước tiếp theo của Lab 6.
