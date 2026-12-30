@@ -39,13 +39,13 @@ $categoryActions = $resourcePage === 'category';
                 <?php foreach ($columns as $label): ?>
                     <th scope="col"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></th>
                 <?php endforeach; ?>
-                <?php if (false): ?><th scope="col" class="text-end">Thao tác</th><?php endif; ?>
+                <?php if ($categoryActions): ?><th scope="col" class="text-end">Thao tác</th><?php endif; ?>
             </tr>
         </thead>
         <tbody>
             <?php if (empty($items)): ?>
                 <tr>
-                    <td colspan="<?= count($columns) + 0 ?>" class="empty-row">
+                    <td colspan="<?= count($columns) + (int) $categoryActions ?>" class="empty-row">
                         <?= empty($error) ? 'Chưa có dữ liệu.' : 'Không có dữ liệu để hiển thị.' ?>
                     </td>
                 </tr>
@@ -66,8 +66,10 @@ $categoryActions = $resourcePage === 'category';
                                 <?php endif; ?>
                             </td>
                         <?php endforeach; ?>
-                        <?php if (false): ?>
+                        <?php if ($categoryActions): ?>
                             <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   href="index.php?page=category&action=edit&id=<?= (int) $item->id ?>">Sửa</a>
                             </td>
                         <?php endif; ?>
                     </tr>

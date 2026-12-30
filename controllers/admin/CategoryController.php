@@ -45,6 +45,52 @@ class CategoryController extends BaseAdminController
         $this->form('create', $category, $old, $error);
     }
 
+    public function edit(): void
+    {
+        $id = $this->positiveId($_GET['id'] ?? null);
+        if ($id === null) {
+            $this->redirect('not_found');
+        }
+        try {
+            $category = (new CategoryDAO())->getById($id);
+        } catch (PDOException $exception) {
+            $this->render('category/index', [
+                'title' => 'Quản lý danh mục', 'page' => 'category',
+                'categories' => [], 'dataReady' => true, 'error' => 'Không thể tải danh mục.',
+            ]);
+            return;
+        }
+        if ($category === null) {
+            $this->redirect('not_found');
+        }
+        $this->form('edit', $category);
+    }
+
+    public function update(): void
+    {
+        if (!$this->postOnly()) {
+            return;
+        }
+        $id = $this->positiveId($_POST['id'] ?? null);
+        if ($id === null) {
+            $this->redirect('not_found');
+        }
+        [$category, $old, $error] = $this->readForm();
+        $category->id = $id;
+        try {
+            $dao = new CategoryDAO();
+            if ($dao->getById($id) === null) {
+                $this->redirect('not_found');
+            }
+            if ($error === '' && $dao->update($category)) {
+                $this->redirect('updated');
+            }
+        } catch (PDOException $exception) {
+            $error = 'Không thể cập nhật danh mục. Kiểm tra slug có bị trùng không.';
+        }
+        $this->form('edit', $category, $old, $error ?: 'Không thể cập nhật danh mục.');
+    }
+
     private function form(string $mode, ?Category $category = null, array $old = [], string $error = ''): void
     {
         $this->render('category/' . $mode, [
@@ -78,6 +124,12 @@ class CategoryController extends BaseAdminController
             $error = 'Trạng thái không hợp lệ.';
         }
         return [$category, $old, $error];
+    }
+
+    private function positiveId(mixed $value): ?int
+    {
+        $id = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        return $id === false ? null : $id;
     }
 
     private function postOnly(): bool
