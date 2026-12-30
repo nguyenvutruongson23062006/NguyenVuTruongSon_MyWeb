@@ -9,7 +9,7 @@ Nguyễn Vũ Trường Sơn
 ## Chạy dự án
 
 1. Đặt thư mục `NguyenVuTruongSon_MyWeb` trong `C:\xampp\htdocs`.
-2. Mở XAMPP và khởi động Apache.
+2. Mở XAMPP và khởi động Apache, MySQL.
 3. Truy cập http://localhost/NguyenVuTruongSon_MyWeb/.
 4. Mở http://localhost/NguyenVuTruongSon_MyWeb/admin/ để xem trang quản trị ban đầu.
 
@@ -31,7 +31,7 @@ Nguyễn Vũ Trường Sơn
 - HTML và CSS
 - XAMPP
 
-Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung theo các bước tiếp theo của Lab 6.
+Các chức năng quản trị sẽ được bổ sung theo các bước tiếp theo của Lab 6.
 
 ## Nội dung tìm hiểu
 
@@ -43,3 +43,14 @@ Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung 
 - [C1 — Thiết kế cơ sở dữ liệu](docs/C1-Thiet-ke-CSDL.md)
 
 - [C2 — Tạo cơ sở dữ liệu myshop](database/myshop.sql) dùng bộ ký tự utf8mb4 và collation utf8mb4_unicode_ci.
+
+### Dữ liệu mẫu và nhập SQL
+
+File `database/myshop.sql` được xuất từ MySQL, gồm bốn bảng `categories`,
+`brands`, `products`, `users` với 5 danh mục, 5 thương hiệu, 20 sản phẩm và
+3 dòng người dùng. Ba tài khoản mẫu đang ngừng hoạt động và chưa được thiết lập
+mật khẩu.
+
+Để nhập trên máy mới, mở phpMyAdmin, chọn Import và chọn `database/myshop.sql`.
+File tạo cơ sở dữ liệu và bảng, vì vậy hãy nhập vào môi trường chưa có các bảng
+này. Dữ liệu hiện có sẽ không được tự động ghi đè.
