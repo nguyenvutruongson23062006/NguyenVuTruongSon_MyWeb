@@ -48,8 +48,7 @@ Các chức năng quản trị sẽ được bổ sung theo các bước tiếp 
 
 File `database/myshop.sql` được xuất từ MySQL, gồm bốn bảng `categories`,
 `brands`, `products`, `users` với 5 danh mục, 5 thương hiệu, 20 sản phẩm và
-3 dòng người dùng. Ba tài khoản mẫu đang ngừng hoạt động và chưa được thiết lập
-mật khẩu.
+3 tài khoản mẫu (`admin`, `staff`, `customer`, mật khẩu mẫu `123456` đã được băm bằng `password_hash()`).
 
 Để nhập trên máy mới, mở phpMyAdmin, chọn Import và chọn `database/myshop.sql`.
 File tạo cơ sở dữ liệu và bảng, vì vậy hãy nhập vào môi trường chưa có các bảng
@@ -61,8 +60,32 @@ này. Dữ liệu hiện có sẽ không được tự động ghi đè.
 - `models/` có các lớp `Category`, `Brand`, `Product`, `User`.
 - `CategoryDAO` và `BrandDAO` có `getAll()`, `getById()`, `insert()`, `update()`, `delete()`.
 - `ProductDAO` có `getAll()` theo phạm vi Lab 6.
-- `UserDAO` có các thao tác danh sách, xem, thêm, cập nhật thông tin và xóa.
+- `UserDAO` có các thao tác danh sách, xem, thêm, cập nhật thông tin, đổi mật khẩu và xóa; tự động băm mật khẩu bằng `password_hash()` khi thêm hoặc đổi mật khẩu.
 - `BaseDAO` dùng chung kết nối và thao tác truy vấn. Các DAO để ngoại lệ được xử lý tại Controller.
 
-`UserDAO::insert()` nhận giá trị cho cột `password_hash`. Phần thiết lập và đổi
-mật khẩu chưa được triển khai trong bước này. Ba tài khoản mẫu vẫn đang ngừng hoạt động.
+## E — Layout Admin
+
+- `views/admin/layouts/main.php` ghép Header, Sidebar, Content và Footer.
+- `views/admin/dashboard.php` hiển thị trang tổng quan.
+- `assets/css/admin.css` bổ sung giao diện và bố cục trên màn hình nhỏ cho Bootstrap 5.
+- Mở http://localhost/NguyenVuTruongSon_MyWeb/admin/ để xem layout.
+
+Các thư mục `views/admin/category`, `brand`, `product`, `user` có đủ View
+`index.php`, `create.php`, `edit.php`. Các View dùng chung phần bảng và biểu mẫu
+trong `views/admin/partials/`.
+
+Có thể xem trước danh sách và biểu mẫu từ Sidebar. Controller và thao tác lưu
+sẽ được triển khai ở các phần tiếp theo. Thông tin quản trị viên trên Header là
+nội dung minh họa.
+
+### Cấu hình đường dẫn dùng chung
+
+`config/app.php` khai báo `PROJECT_ROOT` cho đường dẫn tệp PHP và
+`BASE_URL` cho đường dẫn URL của dự án. Trang Admin nạp cấu hình này trước
+khi hiển thị Layout. Khi đổi tên thư mục dự án trong htdocs, URL tài nguyên
+CSS được xác định theo tên thư mục mới.
+
+Để kiểm tra Layout, mở `/NguyenVuTruongSon_MyWeb/admin/` và chọn lần lượt
+Tổng quan, Danh mục, Thương hiệu, Sản phẩm và Người dùng trên Sidebar.
+Các trang hiện là bản xem trước giao diện. Thao tác lưu dữ liệu cần
+Controller và điều hướng của các phần tiếp theo.
