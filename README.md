@@ -74,9 +74,7 @@ Các thư mục `views/admin/category`, `brand`, `product`, `user` có đủ Vie
 `index.php`, `create.php`, `edit.php`. Các View dùng chung phần bảng và biểu mẫu
 trong `views/admin/partials/`.
 
-Có thể xem trước danh sách và biểu mẫu từ Sidebar. Controller và thao tác lưu
-sẽ được triển khai ở các phần tiếp theo. Thông tin quản trị viên trên Header là
-nội dung minh họa.
+Sidebar điều hướng đến các Controller ở câu F. Câu G nối biểu mẫu danh mục với DAO. Thông tin quản trị viên trên Header là nội dung minh họa.
 
 ### Cấu hình đường dẫn dùng chung
 
@@ -89,3 +87,24 @@ CSS được xác định theo tên thư mục mới.
 Tổng quan, Danh mục, Thương hiệu, Sản phẩm và Người dùng trên Sidebar.
 Các trang hiện là bản xem trước giao diện. Thao tác lưu dữ liệu cần
 Controller và điều hướng của các phần tiếp theo.
+
+## F — Controller và điều hướng Admin
+
+- `controllers/admin/` chứa DashboardController, CategoryController, BrandController,
+  ProductController và UserController.
+- `admin/index.php` dùng switch để chọn Controller và hành động.
+- BaseAdminController dùng Output Buffering để đưa View vào Layout.
+- `test_buffer.php?mode=1`, `mode=2`, `mode=3` minh họa ba trường hợp Output Buffering.
+- Các trang thương hiệu, sản phẩm và người dùng tải danh sách từ DAO theo phạm vi F.
+
+## G — CRUD danh mục
+
+- Mở `/NguyenVuTruongSon_MyWeb/admin/?page=category`.
+- Chọn Thêm danh mục, Sửa hoặc Xóa. Biểu mẫu thêm và sửa kiểm tra tên,
+  độ dài và trạng thái. Xóa yêu cầu xác nhận trong trình duyệt.
+- Danh mục đang được sản phẩm sử dụng có thể không xóa được do khóa ngoại.
+- Khởi động MySQL và nhập `database/myshop.sql` vào môi trường mới trước khi chạy.
+
+Có thể chạy PHP tích hợp từ thư mục dự án bằng lệnh
+`C:\xampp\php\php.exe -S localhost:8000` rồi mở
+`http://localhost:8000/admin/?page=category`.
