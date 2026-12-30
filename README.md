@@ -36,3 +36,4 @@ Các chức năng quản trị và cơ sở dữ liệu sẽ được bổ sung 
 ## Nội dung tìm hiểu
 
 - [B2 — Mô hình MVC](docs/B2-MVC.md)
+- [B3 — Luồng xử lý MVC](docs/B3-Luong-xu-ly.md)
