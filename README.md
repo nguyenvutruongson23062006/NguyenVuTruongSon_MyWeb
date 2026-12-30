@@ -54,3 +54,15 @@ mật khẩu.
 Để nhập trên máy mới, mở phpMyAdmin, chọn Import và chọn `database/myshop.sql`.
 File tạo cơ sở dữ liệu và bảng, vì vậy hãy nhập vào môi trường chưa có các bảng
 này. Dữ liệu hiện có sẽ không được tự động ghi đè.
+
+## D — DatabasePDO, Model và DAO
+
+- `config/DatabasePDO.php` kết nối đến `myshop` trên MySQL XAMPP.
+- `models/` có các lớp `Category`, `Brand`, `Product`, `User`.
+- `CategoryDAO` và `BrandDAO` có `getAll()`, `getById()`, `insert()`, `update()`, `delete()`.
+- `ProductDAO` có `getAll()` theo phạm vi Lab 6.
+- `UserDAO` có các thao tác danh sách, xem, thêm, cập nhật thông tin và xóa.
+- `BaseDAO` dùng chung kết nối và thao tác truy vấn. Các DAO để ngoại lệ được xử lý tại Controller.
+
+`UserDAO::insert()` nhận giá trị cho cột `password_hash`. Phần thiết lập và đổi
+mật khẩu chưa được triển khai trong bước này. Ba tài khoản mẫu vẫn đang ngừng hoạt động.
