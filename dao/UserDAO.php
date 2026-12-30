@@ -22,10 +22,10 @@ class UserDAO extends BaseDAO
         return $row === null ? null : $this->map($row);
     }
 
-    public function insert(User $user, string $passwordHash): bool
+    public function insert(User $user, string $password): bool
     {
         $parameters = $this->parameters($user);
-        $parameters['passwordHash'] = $passwordHash;
+        $parameters['passwordHash'] = password_hash($password, PASSWORD_DEFAULT);
         $this->run(
             'INSERT INTO users (fullname, username, email, phone, address, avatar, role, status, password_hash)
              VALUES (:fullName, :username, :email, :phone, :address, :avatar, :role, :status, :passwordHash)',
@@ -49,6 +49,17 @@ class UserDAO extends BaseDAO
             $parameters
         );
         return true;
+    }
+
+    public function updatePassword(int $id, string $newPassword): bool
+    {
+        return $this->run(
+            'UPDATE users SET password_hash = :passwordHash WHERE id = :id',
+            [
+                'passwordHash' => password_hash($newPassword, PASSWORD_DEFAULT),
+                'id' => $id,
+            ]
+        )->rowCount() > 0;
     }
 
     public function delete(int $id): bool
