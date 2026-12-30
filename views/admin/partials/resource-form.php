@@ -1,3 +1,4 @@
+<div class="form-container">
 <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
         <div class="eyebrow">Khu vực quản trị</div>
@@ -50,4 +51,5 @@
             <a class="btn btn-outline-secondary" href="index.php?page=<?= $resourcePage ?>">Hủy</a>
         </div>
     </form>
+</div>
 </div>
