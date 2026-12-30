@@ -1,34 +1,71 @@
+<?php
+$messages = [
+    'created' => ['success', 'Thêm danh mục thành công.'],
+    'updated' => ['success', 'Cập nhật danh mục thành công.'],
+    'deleted' => ['success', 'Xóa danh mục thành công.'],
+    'not_found' => ['warning', 'Không tìm thấy danh mục.'],
+    'delete_failed' => ['danger', 'Không thể xóa danh mục. Danh mục có thể đang được sản phẩm sử dụng.'],
+];
+$messageKey = $_GET['mess'] ?? '';
+$message = is_string($messageKey) && isset($messages[$messageKey]) ? $messages[$messageKey] : null;
+$categoryActions = false;
+?>
 <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
         <div class="eyebrow">Khu vực quản trị</div>
         <h1><?= htmlspecialchars($resourceLabel, ENT_QUOTES, 'UTF-8') ?></h1>
+        <?php if ($dataReady && empty($error)): ?>
+            <p><?= count($items) ?> <?= htmlspecialchars($resourceLabel === 'Quản lý danh mục' ? 'danh mục' : 'mục', ENT_QUOTES, 'UTF-8') ?> trong hệ thống</p>
+        <?php endif; ?>
     </div>
-    <a class="btn btn-primary" href="index.php?page=<?= $resourcePage ?>&action=create">Thêm mới</a>
+
 </div>
+
+<?php if (!empty($error)): ?>
+    <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
+<?php if ($categoryActions && $message !== null): ?>
+    <div class="alert alert-<?= $message[0] ?>"><?= htmlspecialchars($message[1], ENT_QUOTES, 'UTF-8') ?></div>
+<?php endif; ?>
+
 <div class="resource-panel table-responsive">
     <table class="table table-hover align-middle mb-0">
-        <thead><tr>
-            <?php foreach ($columns as $label): ?>
-                <th scope="col"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></th>
-            <?php endforeach; ?>
-            <th scope="col">Thao tác</th>
-        </tr></thead>
+        <thead>
+            <tr>
+                <?php foreach ($columns as $label): ?>
+                    <th scope="col"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></th>
+                <?php endforeach; ?>
+                <?php if (false): ?><th scope="col" class="text-end">Thao tác</th><?php endif; ?>
+            </tr>
+        </thead>
         <tbody>
             <?php if (empty($items)): ?>
-                <tr><td colspan="<?= count($columns) + 1 ?>" class="empty-row">
-                    <?= $dataReady ? 'Chưa có dữ liệu.' : 'Bản xem trước giao diện. Danh sách sẽ được tải qua Controller.' ?>
-                </td></tr>
+                <tr>
+                    <td colspan="<?= count($columns) + 0 ?>" class="empty-row">
+                        <?= empty($error) ? 'Chưa có dữ liệu.' : 'Không có dữ liệu để hiển thị.' ?>
+                    </td>
+                </tr>
             <?php else: ?>
                 <?php foreach ($items as $item): ?>
                     <tr>
                         <?php foreach ($columns as $property => $label): ?>
                             <?php $value = $item->$property ?? null; ?>
-                            <td><?= $property === 'status'
-                                ? ($value ? 'Hoạt động' : 'Ngừng hoạt động')
-                                : htmlspecialchars((string) ($value ?? '—'), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td>
+                                <?php if ($property === 'status'): ?>
+                                    <span class="status-badge <?= $value ? 'status-active' : 'status-inactive' ?>">
+                                        <?= $value ? 'Hoạt động' : 'Ngừng hoạt động' ?>
+                                    </span>
+                                <?php elseif (($property === 'price' || $property === 'salePrice') && $value !== null && $value !== ''): ?>
+                                    <?= number_format((float) $value, 0, ',', '.') ?> ₫
+                                <?php else: ?>
+                                    <?= htmlspecialchars((string) ($value ?? '—'), ENT_QUOTES, 'UTF-8') ?>
+                                <?php endif; ?>
+                            </td>
                         <?php endforeach; ?>
-                        <td><a class="btn btn-sm btn-outline-secondary"
-                               href="index.php?page=<?= $resourcePage ?>&action=edit&id=<?= (int) $item->id ?>">Sửa</a></td>
+                        <?php if (false): ?>
+                            <td class="text-end text-nowrap">
+                            </td>
+                        <?php endif; ?>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>
